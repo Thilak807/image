@@ -1,0 +1,232 @@
+{% extends "layout.html" %}
+
+{% block title %}Adaptive Image Restoration and Edge Detection{% endblock %}
+
+{% block content %}
+    <main class="app-shell container py-5">
+        <section class="hero mb-4 p-4 p-md-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <p class="eyebrow mb-2">Computational Intelligence Lab</p>
+                    <h1 class="display-5 mb-2">Adaptive Image Restoration <span>+ Edge Detection</span></h1>
+                    <p class="lead mb-0">Upload an image, denoise it with adaptive restoration, and detect edges using Canny or adaptive thresholding.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{{ url_for('main.reset') }}" class="btn btn-reset">Reset</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel p-4 mb-4">
+            {% if error %}
+            <div class="alert alert-danger mb-4" role="alert">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('process.process_image') }}" enctype="multipart/form-data" class="row g-3 align-items-end" id="processForm">
+                <div class="col-lg-5">
+                    <label for="image" class="form-label">Upload Image</label>
+                    <input class="form-control form-control-lg" type="file" id="image" name="image" accept="image/*" required>
+                </div>
+                <div class="col-md-3 col-lg-2">
+                    <label for="restoration" class="form-label">Restoration</label>
+                    <select id="restoration" name="restoration" class="form-select form-select-lg">
+                        <option value="auto" selected>Adaptive Auto (Learned)</option>
+                        <option value="ai">AI-Assisted (DeblurGAN-v2)</option>
+                        <option value="gaussian">Gaussian Blur</option>
+                        <option value="median">Median Filter</option>
+                        <option value="nlm">Non-Local Means (NLM)</option>
+                    </select>
+                </div>
+                <div class="col-md-3 col-lg-2">
+                    <label for="edge_method" class="form-label">Edge Method</label>
+                    <select id="edge_method" name="edge_method" class="form-select form-select-lg">
+                        <option value="canny" selected>Canny</option>
+                        <option value="adaptive">Adaptive Threshold</option>
+                    </select>
+                </div>
+                <div class="col-md-6 col-lg-3 d-grid">
+                    <button type="submit" class="btn btn-process btn-lg" id="processBtn">
+                        <span class="btn-label">Process</span>
+                        <span class="spinner-border spinner-border-sm ms-2 d-none" id="processingSpinner" role="status" aria-hidden="true"></span>
+                    </button>
+                </div>
+
+                <div class="col-12 mt-1">
+                    <details class="advanced-tuning">
+                        <summary>Advanced Tuning (Optional)</summary>
+                        <div class="row g-3 mt-1">
+                            <div class="col-md-4 col-lg-3">
+                                <label for="restoration_strength" class="form-label">Restoration Strength</label>
+                                <input type="number" class="form-control" id="restoration_strength" name="restoration_strength" step="any" value="0.95">
+                                <small class="text-muted">Higher can reduce noise more, but may smooth details.</small>
+                            </div>
+                            <div class="col-md-4 col-lg-3">
+                                <label for="enhancement_level" class="form-label">Enhancement Level</label>
+                                <select id="enhancement_level" name="enhancement_level" class="form-select">
+                                    <option value="balanced" selected>Balanced</option>
+                                    <option value="high">High</option>
+                                    <option value="extreme">Extreme</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 col-lg-3">
+                                <label class="form-label d-block">Strong Sharpen Mode</label>
+                                <div class="form-check mt-2">
+                                    <input class="form-check-input" type="checkbox" id="strong_sharpen_mode" name="strong_sharpen_mode">
+                                    <label class="form-check-label" for="strong_sharpen_mode">Enable strong edge sharpening</label>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-lg-3">
+                                <label class="form-label d-block">Force Enhance</label>
+                                <div class="form-check mt-2">
+                                    <input class="form-check-input" type="checkbox" id="force_restore" name="force_restore" checked>
+                                    <label class="form-check-label" for="force_restore">Always apply restoration (even for clear images)</label>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-lg-3">
+                                <label for="sharpen_amount" class="form-label">Unsharp Amount</label>
+                                <input type="number" class="form-control" id="sharpen_amount" name="sharpen_amount" step="any" value="0.2">
+                            </div>
+                            <div class="col-md-4 col-lg-3">
+                                <label for="sharpen_sigma" class="form-label">Unsharp Sigma</label>
+                                <input type="number" class="form-control" id="sharpen_sigma" name="sharpen_sigma" step="any" value="1.0">
+                            </div>
+                            <div class="col-md-4 col-lg-3">
+                                <label for="hd_scale" class="form-label">HD Upscale</label>
+                                <select id="hd_scale" name="hd_scale" class="form-select">
+                                    <option value="1.0">No Upscale (x1.0)</option>
+                                    <option value="1.5" selected>Upscale x1.5</option>
+                                    <option value="2.0">Upscale x2.0</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 col-lg-3">
+                                <label for="canny_low" class="form-label">Canny Low</label>
+                                <input type="number" class="form-control" id="canny_low" name="canny_low" step="1" placeholder="auto">
+                            </div>
+                            <div class="col-md-4 col-lg-3">
+                                <label for="canny_high" class="form-label">Canny High</label>
+                                <input type="number" class="form-control" id="canny_high" name="canny_high" step="1" placeholder="auto">
+                            </div>
+                            <div class="col-md-4 col-lg-3">
+                                <label for="canny_sigma" class="form-label">Canny Auto Sigma</label>
+                                <input type="number" class="form-control" id="canny_sigma" name="canny_sigma" step="any" value="0.33">
+                            </div>
+                            <div class="col-md-4 col-lg-3">
+                                <label for="adaptive_block_size" class="form-label">Adaptive Block Size</label>
+                                <input type="number" class="form-control" id="adaptive_block_size" name="adaptive_block_size" step="1" value="11">
+                            </div>
+                            <div class="col-md-4 col-lg-3">
+                                <label for="adaptive_c" class="form-label">Adaptive C</label>
+                                <input type="number" class="form-control" id="adaptive_c" name="adaptive_c" step="1" value="2">
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </form>
+        </section>
+
+        {% if original_url and restored_url and edge_url %}
+        <section class="panel p-4 mb-4 reveal comparison-wrap">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="comparison-title mb-0">Before vs After</h2>
+                <form method="POST" action="{{ url_for('download.download_all') }}">
+                    <input type="hidden" name="restored_file" value="{{ restored_file }}">
+                    <input type="hidden" name="edge_file" value="{{ edge_file }}">
+                    <button type="submit" class="btn btn-download">Download ZIP</button>
+                </form>
+            </div>
+            <p class="comparison-note">Drag the slider to change how much of the frame is Original (left) vs Restored (right), without overlap.</p>
+            <div class="comparison-frame" id="comparisonFrame">
+                <div class="comparison-split">
+                    <div class="split-pane split-original" id="originalPane" style="width: 50%;">
+                        <span class="split-badge">Original</span>
+                        <img src="{{ original_url }}" alt="Original image" class="comparison-image">
+                    </div>
+                    <div class="split-pane split-restored" id="restoredPane" style="width: 50%;">
+                        <span class="split-badge">Restored</span>
+                        <img src="{{ restored_url }}" alt="Restored image" class="comparison-image">
+                    </div>
+                </div>
+            </div>
+            <input type="range" class="form-range mt-3" id="compareSlider" min="10" max="90" value="50">
+        </section>
+
+        <section class="row g-4 mb-4 reveal">
+            <div class="col-md-4">
+                <article class="image-card h-100">
+                    <h2>Original</h2>
+                    <img src="{{ original_url }}" class="img-fluid rounded-3" alt="Original image">
+                </article>
+            </div>
+            <div class="col-md-4">
+                <article class="image-card h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h2 class="mb-0">Restored</h2>
+                        <a class="btn btn-sm btn-download" href="{{ url_for('download.download', kind='restored', filename=restored_file) }}">Download</a>
+                    </div>
+                    <img src="{{ restored_url }}" class="img-fluid rounded-3" alt="Restored image">
+                </article>
+            </div>
+            <div class="col-md-4">
+                <article class="image-card h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h2 class="mb-0">Edges</h2>
+                        <a class="btn btn-sm btn-download" href="{{ url_for('download.download', kind='edge', filename=edge_file) }}">Download</a>
+                    </div>
+                    <img src="{{ edge_url }}" class="img-fluid rounded-3" alt="Edge-detected image">
+                </article>
+            </div>
+        </section>
+
+        <section class="panel p-4 reveal delay-2">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="metric-box">
+                        <p class="metric-label">MSE</p>
+                        <p class="metric-value">{{ metrics.mse }}</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="metric-box">
+                        <p class="metric-label">PSNR</p>
+                        <p class="metric-value">{{ metrics.psnr }} dB</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="metric-box">
+                        <p class="metric-label">SSIM</p>
+                        <p class="metric-value">{{ metrics.ssim }}</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="metric-box">
+                        <p class="metric-label">Edge Density</p>
+                        <p class="metric-value">{{ metrics.edge_density }}</p>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="processing-note">
+                        Selected restoration: <strong>{{ processing_info.restoration }}</strong> |
+                        Strength: <strong>{{ processing_info.restoration_strength }}</strong> |
+                        Level: <strong>{{ processing_info.enhancement_level }}</strong> |
+                        Deblur boost: <strong>{{ processing_info.deblur_boost }}</strong> |
+                        Strong sharpen: <strong>{{ processing_info.strong_sharpen_mode }}</strong> |
+                        Unsharp: <strong>{{ processing_info.sharpen_amount }}</strong> |
+                        Unsharp sigma: <strong>{{ processing_info.sharpen_sigma }}</strong> |
+                        HD scale: <strong>{{ processing_info.hd_scale }}x</strong> |
+                        Force enhance: <strong>{{ processing_info.force_restore }}</strong> |
+                        Skip clear images: <strong>{{ processing_info.skip_clear_images }}</strong> |
+                        Clarity threshold: <strong>{{ processing_info.clarity_variance_threshold }}</strong> |
+                        Edge method: <strong>{{ processing_info.edge_method }}</strong> |
+                        Estimated noise type: <strong>{{ processing_info.noise_type }}</strong> |
+                        Noise variance: <strong>{{ processing_info.noise_variance }}</strong> |
+                        Noise std: <strong>{{ processing_info.noise_std }}</strong> |
+                        Original size: <strong>{{ processing_info.original_size }}</strong> |
+                        Restored size: <strong>{{ processing_info.restored_size }}</strong> |
+                        Processing time: <strong>{{ processing_info.processing_time_ms }} ms</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+        {% endif %}
+    </main>
+{% endblock %}

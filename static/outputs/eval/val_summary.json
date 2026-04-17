@@ -1,0 +1,13 @@
+{
+  "split": "val",
+  "count": 100,
+  "gt_type": "mat-boundary",
+  "restoration_requested": "auto",
+  "edge_method": "canny",
+  "avg_edge_density": 0.0583,
+  "csv": "D:\\image_restoration_project\\static\\outputs\\eval\\val_results.csv",
+  "avg_precision": 0.2407,
+  "avg_recall": 0.1666,
+  "avg_f1": 0.1748,
+  "avg_iou": 0.0967
+}

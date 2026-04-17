@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+
+{% block title %}Result | Adaptive Image Restoration{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+    <section class="panel p-4 text-center">
+        <h1 class="h3 mb-3">Processing Complete</h1>
+        <p class="mb-0">Results are shown on the main page for side-by-side comparison and downloads.</p>
+        <a class="btn btn-process mt-3" href="{{ url_for('main.index') }}">Go to Dashboard</a>
+    </section>
+</main>
+{% endblock %}

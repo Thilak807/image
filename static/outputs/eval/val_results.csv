@@ -1,0 +1,101 @@
+file,gt_file,gt_type,method,noise_type,precision,recall,f1,iou,edge_density
+101085.jpg,101085.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.2222,0.2547,0.2374,0.1347,0.097
+101087.jpg,101087.mat,mat-boundary,auto->median,salt-and-pepper,0.3499,0.1497,0.2096,0.1171,0.0335
+102061.jpg,102061.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1716,0.1845,0.1778,0.0976,0.0385
+103070.jpg,103070.mat,mat-boundary,auto->median,moderate mixed,0.1607,0.1425,0.1511,0.0817,0.0696
+105025.jpg,105025.mat,mat-boundary,auto->median,salt-and-pepper,0.175,0.1176,0.1407,0.0757,0.0327
+106024.jpg,106024.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.8108,0.0746,0.1366,0.0733,0.0044
+108005.jpg,108005.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1135,0.1379,0.1245,0.0664,0.0759
+108070.jpg,108070.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.0484,0.106,0.0664,0.0344,0.0984
+108082.jpg,108082.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.0585,0.1226,0.0792,0.0413,0.0841
+109053.jpg,109053.mat,mat-boundary,auto->median,moderate mixed,0.1269,0.129,0.1279,0.0683,0.0615
+119082.jpg,119082.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.2801,0.1883,0.2252,0.1269,0.0768
+12084.jpg,12084.mat,mat-boundary,auto->median,moderate mixed,0.1033,0.1922,0.1344,0.072,0.1017
+123074.jpg,123074.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1518,0.0616,0.0876,0.0458,0.0168
+126007.jpg,126007.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.2943,0.1237,0.1742,0.0954,0.0263
+130026.jpg,130026.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.0608,0.1286,0.0825,0.043,0.0738
+134035.jpg,134035.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1652,0.2127,0.1859,0.1025,0.1134
+14037.jpg,14037.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.3898,0.1155,0.1782,0.0978,0.0154
+143090.jpg,143090.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.3858,0.1117,0.1732,0.0948,0.0152
+145086.jpg,145086.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.3887,0.2122,0.2745,0.1591,0.0323
+147091.jpg,147091.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.3564,0.2652,0.3041,0.1793,0.0395
+148026.jpg,148026.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1038,0.2481,0.1463,0.0789,0.1298
+148089.jpg,148089.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1647,0.2125,0.1856,0.1023,0.1077
+156065.jpg,156065.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1653,0.1753,0.1701,0.093,0.0537
+157055.jpg,157055.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.344,0.1158,0.1732,0.0948,0.0361
+159008.jpg,159008.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.131,0.1806,0.1519,0.0822,0.0918
+160068.jpg,160068.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.0623,0.0945,0.0751,0.039,0.0631
+16077.jpg,16077.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.2209,0.1632,0.1877,0.1036,0.0501
+163085.jpg,163085.mat,mat-boundary,auto->median,moderate mixed,0.1291,0.1309,0.13,0.0695,0.0788
+167062.jpg,167062.mat,mat-boundary,auto->median,salt-and-pepper,0.0878,0.3873,0.1432,0.0771,0.0532
+167083.jpg,167083.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.0914,0.2873,0.1386,0.0745,0.1273
+170057.jpg,170057.mat,mat-boundary,auto->median,moderate mixed,0.2448,0.1072,0.1491,0.0805,0.0386
+175032.jpg,175032.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.0875,0.1236,0.1024,0.054,0.1287
+175043.jpg,175043.mat,mat-boundary,auto->median,moderate mixed,0.1375,0.2082,0.1656,0.0903,0.1463
+182053.jpg,182053.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.252,0.1768,0.2078,0.116,0.0612
+189080.jpg,189080.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.4389,0.145,0.218,0.1223,0.0152
+19021.jpg,19021.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.2612,0.1789,0.2123,0.1188,0.0518
+196073.jpg,196073.mat,mat-boundary,auto->gaussian,low gaussian-like,0.2478,0.1421,0.1806,0.0993,0.0103
+197017.jpg,197017.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.4143,0.1714,0.2425,0.138,0.0222
+208001.jpg,208001.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.3493,0.1122,0.1699,0.0928,0.0357
+210088.jpg,210088.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1731,0.1781,0.1756,0.0962,0.0365
+21077.jpg,21077.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.2949,0.2146,0.2484,0.1418,0.0434
+216081.jpg,216081.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.3416,0.1849,0.2399,0.1363,0.0632
+219090.jpg,219090.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1873,0.1773,0.1821,0.1002,0.0432
+220075.jpg,220075.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1721,0.1347,0.1511,0.0817,0.0629
+223061.jpg,223061.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.2075,0.1011,0.136,0.0729,0.04
+227092.jpg,227092.mat,mat-boundary,auto->median,moderate mixed,0.5606,0.0855,0.1484,0.0801,0.0097
+229036.jpg,229036.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1806,0.2552,0.2115,0.1183,0.0835
+236037.jpg,236037.mat,mat-boundary,auto->median,moderate mixed,0.093,0.1484,0.1143,0.0606,0.1096
+24077.jpg,24077.mat,mat-boundary,auto->median,salt-and-pepper,0.2001,0.2052,0.2026,0.1127,0.1007
+241004.jpg,241004.mat,mat-boundary,auto->median,salt-and-pepper,0.3528,0.1827,0.2407,0.1368,0.0246
+241048.jpg,241048.mat,mat-boundary,auto->median,salt-and-pepper,0.2317,0.1208,0.1588,0.0862,0.0458
+253027.jpg,253027.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.2666,0.2061,0.2325,0.1315,0.0672
+253055.jpg,253055.mat,mat-boundary,auto->median,salt-and-pepper,0.4932,0.119,0.1917,0.106,0.0104
+260058.jpg,260058.mat,mat-boundary,auto->median,moderate mixed,0.3044,0.0424,0.0744,0.0386,0.0066
+271035.jpg,271035.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.2609,0.1361,0.1789,0.0982,0.0432
+285079.jpg,285079.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.2476,0.2188,0.2323,0.1314,0.075
+291000.jpg,291000.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1753,0.1911,0.1829,0.1006,0.0551
+295087.jpg,295087.mat,mat-boundary,auto->median,moderate mixed,0.1707,0.1618,0.1661,0.0906,0.0717
+296007.jpg,296007.mat,mat-boundary,auto->median,moderate mixed,0.5349,0.0487,0.0893,0.0467,0.0071
+296059.jpg,296059.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.6297,0.1601,0.2553,0.1463,0.0172
+299086.jpg,299086.mat,mat-boundary,auto->gaussian,low gaussian-like,0.3242,0.1643,0.2181,0.1224,0.0307
+300091.jpg,300091.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.2681,0.2681,0.2681,0.1548,0.0249
+302008.jpg,302008.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1783,0.2067,0.1915,0.1059,0.072
+304034.jpg,304034.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.0721,0.2047,0.1067,0.0563,0.096
+304074.jpg,304074.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.2491,0.2301,0.2392,0.1359,0.0385
+306005.jpg,306005.mat,mat-boundary,auto->median,salt-and-pepper,0.1341,0.2372,0.1714,0.0937,0.1048
+3096.jpg,3096.mat,mat-boundary,auto->median,moderate mixed,0.4748,0.1703,0.2507,0.1433,0.01
+33039.jpg,33039.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1167,0.2246,0.1536,0.0832,0.1533
+351093.jpg,351093.mat,mat-boundary,auto->median,salt-and-pepper,0.1248,0.2122,0.1572,0.0853,0.1072
+361010.jpg,361010.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.3081,0.1957,0.2394,0.136,0.0402
+37073.jpg,37073.mat,mat-boundary,auto->median,moderate mixed,0.3787,0.1893,0.2525,0.1445,0.0378
+376043.jpg,376043.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1844,0.1198,0.1453,0.0783,0.0332
+38082.jpg,38082.mat,mat-boundary,auto->median,moderate mixed,0.1648,0.1663,0.1656,0.0902,0.0959
+38092.jpg,38092.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.451,0.17,0.2469,0.1408,0.0276
+385039.jpg,385039.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.2014,0.2136,0.2073,0.1157,0.0708
+41033.jpg,41033.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.271,0.1501,0.1932,0.1069,0.0256
+41069.jpg,41069.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1996,0.1072,0.1395,0.075,0.0211
+42012.jpg,42012.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.2517,0.1084,0.1515,0.082,0.0426
+42049.jpg,42049.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.5557,0.2253,0.3206,0.1909,0.0228
+43074.jpg,43074.mat,mat-boundary,auto->median,moderate mixed,0.1072,0.1393,0.1212,0.0645,0.0553
+45096.jpg,45096.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.2555,0.1555,0.1934,0.107,0.0298
+54082.jpg,54082.mat,mat-boundary,auto->median,moderate mixed,0.2709,0.1374,0.1823,0.1003,0.0447
+55073.jpg,55073.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1461,0.2153,0.174,0.0953,0.1086
+58060.jpg,58060.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.0732,0.1753,0.1033,0.0544,0.1623
+62096.jpg,62096.mat,mat-boundary,auto->median,salt-and-pepper,0.2153,0.2836,0.2448,0.1395,0.0616
+65033.jpg,65033.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.2582,0.1571,0.1954,0.1083,0.0611
+66053.jpg,66053.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1942,0.1364,0.1602,0.0871,0.0513
+69015.jpg,69015.mat,mat-boundary,auto->median,salt-and-pepper,0.276,0.2398,0.2566,0.1472,0.1139
+69020.jpg,69020.mat,mat-boundary,auto->median,moderate mixed,0.1928,0.1714,0.1815,0.0998,0.0484
+69040.jpg,69040.mat,mat-boundary,auto->median,moderate mixed,0.0675,0.1909,0.0997,0.0525,0.1625
+76053.jpg,76053.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.2701,0.0438,0.0754,0.0392,0.0122
+78004.jpg,78004.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.314,0.246,0.2759,0.16,0.0499
+8023.jpg,8023.mat,mat-boundary,auto->median,moderate mixed,0.076,0.1463,0.1,0.0526,0.0472
+85048.jpg,85048.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1841,0.1128,0.1399,0.0752,0.0535
+86000.jpg,86000.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1645,0.202,0.1813,0.0997,0.0736
+86016.jpg,86016.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.5399,0.0424,0.0787,0.041,0.0065
+86068.jpg,86068.mat,mat-boundary,auto->median,moderate mixed,0.2139,0.131,0.1625,0.0884,0.0176
+87046.jpg,87046.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1912,0.1331,0.1569,0.0852,0.0452
+89072.jpg,89072.mat,mat-boundary,auto->adaptive-bilateral,high mixed,0.1523,0.1287,0.1395,0.075,0.0557
+97033.jpg,97033.mat,mat-boundary,auto->median,salt-and-pepper,0.174,0.2457,0.2037,0.1134,0.0915

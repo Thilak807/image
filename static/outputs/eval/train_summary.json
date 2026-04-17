@@ -1,0 +1,13 @@
+{
+  "split": "train",
+  "count": 200,
+  "gt_type": "mat-boundary",
+  "restoration_requested": "auto",
+  "edge_method": "canny",
+  "avg_edge_density": 0.052,
+  "csv": "D:\\image_restoration_project\\static\\outputs\\eval\\train_results.csv",
+  "avg_precision": 0.2434,
+  "avg_recall": 0.16,
+  "avg_f1": 0.1768,
+  "avg_iou": 0.0981
+}
